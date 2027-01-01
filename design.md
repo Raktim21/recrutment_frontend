@@ -72,7 +72,7 @@ The one deliberate exception is the **wordmark** ([index.html](index.html) heade
 2. **Hero section**
    - Two-column grid (stacks on mobile): image carousel on one side, headline/copy/CTAs on the other
    - **Carousel** (`#heroCarousel`): 10 absolutely-stacked `.slide` divs (one per `images/hero/*.jpg`), each with a dark gradient overlay and a bottom-left "badge" label (e.g. "Recruiting team", "Hired", "Chief executive") describing the person/scenario in the photo. Auto-advances every 4s; clickable dot indicators at bottom-right allow manual navigation
-   - **Share row** (`.hero-share`, directly above the image card): "Share with your friends or colleagues" plus LinkedIn, X, Facebook, Email and Copy link buttons (`.share-btn`). All share `https://cvonline247.com/`; the address lives in each link and in `data-copy-link`. Copying is handled by `initCopyLink`
+   - **Share row** (`.hero-share`, directly above the image card): "Know someone hiring or job hunting?" plus LinkedIn, X, Facebook, Email and Copy link buttons (`.share-btn`). All share `https://cvonline247.com/`; the address lives in each link and in `data-copy-link`. Copying is handled by `initCopyLink`
    - Copy side: eyebrow pill ("Online 24 hours a day, 7 days a week"), H1 ("The world's home for every CV"), supporting paragraph, two CTA buttons ("Add your CV" primary, "Find talent" secondary/outlined), and a row of three checkmark trust bullets (Free to add your CV / Search worldwide talent / Hire with confidence)
 
 3. **"CVs. One place" section**
