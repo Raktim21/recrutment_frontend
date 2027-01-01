@@ -65,14 +65,15 @@ The one deliberate exception is the **wordmark** ([index.html](index.html) heade
 
 1. **Header** (`<header>`)
    - Logo (emoji badge + wordmark "CVONLINE247" + tagline "Your CV. Online 24/7.")
-   - Desktop nav (`lg:` and up): For Employees, For Employers, Browse Candidates, Pricing, Resources
+   - Desktop nav (`lg:` and up): For Employees, For Employers, Browse Talent, Pricing, Resources
    - Right side: language toggle ("EN"), Login, Sign Up (desktop only), hamburger menu button (mobile/tablet)
    - Mobile menu: hidden `<div id="mobileMenu">` toggled via JS, duplicates nav links + Login/Sign Up stacked
 
 2. **Hero section**
    - Two-column grid (stacks on mobile): image carousel on one side, headline/copy/CTAs on the other
    - **Carousel** (`#heroCarousel`): 10 absolutely-stacked `.slide` divs (one per `images/hero/*.jpg`), each with a dark gradient overlay and a bottom-left "badge" label (e.g. "Recruiting team", "Hired", "Chief executive") describing the person/scenario in the photo. Auto-advances every 4s; clickable dot indicators at bottom-right allow manual navigation
-   - Copy side: eyebrow pill ("Online 24 hours a day, 7 days a week"), H1 ("The world's home for every CV"), supporting paragraph, two CTA buttons ("Add your CV" primary, "Find candidates" secondary/outlined), and a row of three checkmark trust bullets (Free to add your CV / Search worldwide talent / Hire with confidence)
+   - **Share row** (`.hero-share`, directly above the image card): "Share with your friends or colleagues" plus LinkedIn, X, Facebook, Email and Copy link buttons (`.share-btn`). All share `https://cvonline247.com/`; the address lives in each link and in `data-copy-link`. Copying is handled by `initCopyLink`
+   - Copy side: eyebrow pill ("Online 24 hours a day, 7 days a week"), H1 ("The world's home for every CV"), supporting paragraph, two CTA buttons ("Add your CV" primary, "Find talent" secondary/outlined), and a row of three checkmark trust bullets (Free to add your CV / Search worldwide talent / Hire with confidence)
 
 3. **"CVs. One place" section**
    - Centered, narrow (`max-w-4xl`) text block: eyebrow label, H2, two CTA buttons (same pair as hero), and a small icon+text line ("One profile, visible to employers worldwide")
@@ -80,7 +81,7 @@ The one deliberate exception is the **wordmark** ([index.html](index.html) heade
 4. **"Why CVONLINE247" section**
    - Two-column card grid (stacks on mobile), one card per audience:
      - **For Employees** card: banner image (`images/banners/1.jpg`), icon, eyebrow, heading "Let the world know what you can do", copy, "Add your CV" button
-     - **For Employers** card: banner image (`images/banners/2.jpg`), icon, eyebrow, heading "Save time, money and headache", copy, "Find candidates" button
+     - **For Employers** card: banner image (`images/banners/2.jpg`), icon, eyebrow, heading "Save time, money and headache", copy, "Find talent" button
 
 5. **"Why teams switch to CVONLINE247" comparison section**
    - Eyebrow pill ("COMPARISON"), H2 on the left with a right-aligned supporting line on `lg` and up. Tighter vertical rhythm than its neighbours (`py-12 sm:py-16`) — this section is deliberately compact
@@ -98,14 +99,14 @@ The one deliberate exception is the **wordmark** ([index.html](index.html) heade
 7. **"How CVONLINE247 works" section**
    - Three-column card grid (stacks to 1 column on mobile), a numbered step each with banner image, step number badge + icon, heading, description, and a "FOR ..." audience tag:
      1. Add your CV (`banners/3.jpg`) — FOR EMPLOYEES
-     2. Find candidates (`banners/4.jpg`) — FOR EMPLOYERS
+     2. Find talent (`banners/4.jpg`) — FOR EMPLOYERS
      3. Connect & hire (`banners/5.jpg`) — FOR EVERYONE
 
 8. **CTA / email capture section**
    - Bordered card with subtle vertical gradient (surface → bg), centered heading "Your CV. Online 24/7.", supporting copy, and an inline email + "Get started" submit form (non-functional — no JS handler, no backend)
 
 9. **Footer**
-   - **Link columns**: four labelled columns (2-up on phones, 4-up from `md`) — *For Employers* (Search the pool / Start hiring / Employer FAQ), *For Candidates* (Build your profile / Get found / Candidate FAQ), *How it works* (How it works / Why CVONLINE247 / Compare us), *Resources* (Resources / Login / Sign Up). Column headings use `font-heading`, uppercase, tracked-out; links are `text-muted` with a `hover:text-white` transition
+   - **Link columns**: four labelled columns (2-up on phones, 4-up from `md`) — *For Employers* (Search the pool / Start hiring / Employer FAQ), *For Talent* (Build your profile / Get found / Talent FAQ), *How it works* (How it works / Why CVONLINE247 / Compare us), *Resources* (Resources / Login / Sign Up). Column headings use `font-heading`, uppercase, tracked-out; links are `text-muted` with a `hover:text-white` transition
    - Half the links resolve to real in-page anchors — `#faq`, plus `#how-it-works`, `#why-us` and `#compare`, ids added to the corresponding `<section>`s for this purpose. The rest are `#` placeholders
    - **Bottom bar** (separated by a `.band` gradient seam): copyright ("© 2026 CVONLINE247. All rights reserved.") with Privacy Policy / Terms of Use links on the left; circular LinkedIn and X icon buttons (`bg-white/5`, `rounded-full`) on the right. Stacks centered below `sm`
    - The social glyphs are the only *filled* SVGs on the page (`fill="currentColor"`, no stroke) — brand marks don't render correctly in the site's usual stroke style. Each anchor carries an `aria-label` since the icons have no visible text
@@ -138,8 +139,8 @@ Mobile-first Tailwind breakpoints (`xs` 420px, `sm` 640px, `md` 768px, `lg` 1024
 
 ## Notable Gaps / Prototype Limitations
 
-- All header nav links (`href="#"`) and most buttons (Login, Sign Up, Browse Candidates, Pricing, Resources) are non-functional placeholders. The footer is the exception — its *How it works* column and the FAQ/Resources links scroll to real sections; the rest (Search the pool, Start hiring, Build your profile, Get found, Login, Sign Up, Privacy Policy, Terms of Use, both social icons) are still placeholders
-- "Add your CV" / "Find candidates" buttons appear 5 times across the page but have no click handlers or destinations
+- All header nav links (`href="#"`) and most buttons (Login, Sign Up, Browse Talent, Pricing, Resources) are non-functional placeholders. The footer is the exception — its *How it works* column and the FAQ/Resources links scroll to real sections; the rest (Search the pool, Start hiring, Build your profile, Get found, Login, Sign Up, Privacy Policy, Terms of Use, both social icons) are still placeholders
+- "Add your CV" / "Find talent" buttons appear 5 times across the page but have no click handlers or destinations
 - Email capture form has no submit handler or backend endpoint
 - No routing, no additional pages — everything lives on this one `index.html`
 - Images referenced with a leading `/` (e.g. `/images/banners/1.jpg`) in some places vs. relative (`images/hero/1.jpg`) in others — works when served from root but is inconsistent

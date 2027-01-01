@@ -19,6 +19,7 @@
     });
   });
   all('section .grid > p, section .seg, footer .grid > *', (el) => tag(el, 'up'));
+  all('.hero-share', (el) => tag(el, 'up'));
   all('.hero-stage', (el) => tag(el, 'stage'));
   // The library reveals as one block: its cards get re-hidden by paging, so
   // they must never depend on an observer that has already fired.
@@ -190,6 +191,52 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.querySelectorAll('[data-headline-rotator]').forEach(initHeadlineRotator);
+
+  // Copy-link button: copies data-copy-link and confirms for two seconds.
+  const initCopyLink = (btn) => {
+    const status = btn.parentElement.querySelector('[data-copy-status]');
+    let timer;
+
+    // For pages where the async clipboard is missing or refused.
+    const legacyCopy = (value) => {
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      field.remove();
+      btn.focus({ preventScroll: true });
+      return ok;
+    };
+
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyLink;
+      let ok;
+      try {
+        await navigator.clipboard.writeText(value);
+        ok = true;
+      } catch {
+        ok = legacyCopy(value);
+      }
+
+      btn.classList.toggle('is-copied', ok);
+      if (status) status.textContent = ok ? 'Link copied' : "Couldn't copy";
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  };
+
+  document.querySelectorAll('[data-copy-link]').forEach(initCopyLink);
 
   const initSwitch = (root) => {
     const tabs = [...root.querySelectorAll('[data-mode]')];
