@@ -1,6 +1,6 @@
 # CVONLINE247 — Design Documentation
 
-Single-page marketing/landing site for a CV/recruitment platform connecting job seekers ("employees") with employers. Built as static HTML with Tailwind CSS (via CDN + inline config) and a small amount of vanilla JS.
+Single-page marketing/landing site for a CV/recruitment platform connecting job seekers ("talent") with employers. Built as static HTML with Tailwind CSS (via CDN + inline config) and a small amount of vanilla JS.
 
 ## Tech Stack
 
@@ -53,7 +53,7 @@ Implementation (same block in every page — [index.html](index.html), [talent.h
 - `fontFamily.heading: ['"Space Grotesk"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']` in `tailwind.config`; Inter is the first fallback, so a failed font load degrades to the body face rather than a system serif
 - Both families load from one combined Google Fonts request (`family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap`), covered by the existing `preconnect` tags
 - [styles.css](styles.css) hardcodes the same heading stack on `.stage-eyebrow` and `.stage-title`, which aren't styled through Tailwind
-- The `font-heading` utility goes on headings and eyebrow labels only — never on a `<button>`. The FAQ `.faq-q` buttons dropped it so every button is Inter. Current usages: 38 on index, 31 on employees, 32 on employers, 18 on contact
+- The `font-heading` utility goes on headings and eyebrow labels only — never on a `<button>`. The FAQ `.faq-q` buttons dropped it so every button is Inter. Current usages: 38 on index, 31 on talent, 32 on employers, 18 on contact
 
 **Space Grotesk is a Google Fonts family** — by Florian Karsten, open source under the SIL Open Font License. It needs no `@font-face` block, no `fonts/` folder, and no third-party CDN; it comes from the same `fonts.googleapis.com` request as Inter. It's a proportional grotesque with quirky geometric details (the `a`, `G`, `R`, `y`), which gives headings a distinct technical character next to the neutral Inter body.
 
@@ -65,7 +65,7 @@ The one deliberate exception is the **wordmark** ([index.html](index.html) heade
 
 1. **Header** (`<header>`)
    - Logo (emoji badge + wordmark "CVONLINE247" + tagline "Your CV. Online 24/7.")
-   - Desktop nav (`lg:` and up): For Employees, For Employers, Browse Talent, Pricing, Resources
+   - Desktop nav (`lg:` and up): For Talent, For Employers, Browse Talent, Pricing, Resources
    - Right side: language toggle ("EN"), Login, Sign Up (desktop only), hamburger menu button (mobile/tablet)
    - Mobile menu: hidden `<div id="mobileMenu">` toggled via JS, duplicates nav links + Login/Sign Up stacked
 
@@ -80,19 +80,19 @@ The one deliberate exception is the **wordmark** ([index.html](index.html) heade
 
 4. **"Why CVONLINE247" section**
    - Two-column card grid (stacks on mobile), one card per audience:
-     - **For Employees** card: banner image (`images/banners/1.jpg`), icon, eyebrow, heading "Let the world know what you can do", copy, "Add your CV" button
+     - **For Talent** card: banner image (`images/banners/1.jpg`), icon, eyebrow, heading "Let the world know what you can do", copy, "Add your CV" button
      - **For Employers** card: banner image (`images/banners/2.jpg`), icon, eyebrow, heading "Save time, money and headache", copy, "Find talent" button
 
 5. **"Why teams switch to CVONLINE247" comparison section**
    - Eyebrow pill ("COMPARISON"), H2 on the left with a right-aligned supporting line on `lg` and up. Tighter vertical rhythm than its neighbours (`py-12 sm:py-16`) — this section is deliberately compact
    - **No toggle.** Both audiences show at once as two `.cmp-card`s side by side (`grid md:grid-cols-2`), stacking below `md`
-   - Each card: cyan `.cmp-eyebrow` ("For employees" / "For employers"), an H3 promise, then a `.cmp-table` of **exactly 5 comparison rows** — claim, a "them" verdict and a CVONLINE247 verdict. Employees compares against *Job boards & LinkedIn*, employers against *Agencies & job boards*
+   - Each card: cyan `.cmp-eyebrow` ("For talent" / "For employers"), an H3 promise, then a `.cmp-table` of **exactly 5 comparison rows** — claim, a "them" verdict and a CVONLINE247 verdict. The talent card compares against *Job boards & LinkedIn*, employers against *Agencies & job boards*
    - The CVONLINE247 column is a rounded, cyan-tinted, outlined column with solid cyan checkmarks. Verdicts are `.compare-mark` circles (check or cross) with `.sr-only` "Yes"/"No" text for screen readers
    - The card tables have no `min-width`, so they always fit — this section never scrolls horizontally at any width
 
 6. **FAQ section** (`#faq`)
    - Two-column on `lg` and up (`minmax(0,360px)` / `minmax(0,1fr)`): eyebrow pill ("FAQ"), H2 and the audience toggle in a `lg:sticky` left column, question cards on the right. Stacks to one column below `lg`
-   - The `.seg` toggle — **For Talent** / **For Employers**, defaulting to employers via `data-switch="employers"`. The same control heads the How it works section. Mode names and ids in the code still say `employees`. Each audience gets its own 6-question set, in cross-faded `.seg-panel`s
+   - The `.seg` toggle — **For Talent** / **For Employers**, defaulting to employers via `data-switch="employers"`. The same control heads the How it works section. Each audience gets its own 6-question set, in cross-faded `.seg-panel`s
    - Accordion cards (`.faq-item`) are navy with a `+` icon when closed; question buttons are set in Inter like every other button; the open card fills solid `accent-glow` (`#00bfff`) with `#09122a` text and the `+` rotates 45° into an `×`. One card open at a time, first card open by default
    - ⚠️ Answers are placeholder marketing copy written against the prototype — several make product claims (blocking named employers from search, hidden contact details, private browsing, shared team shortlists, pricing model) that have not been verified against a real product spec
 
@@ -100,7 +100,7 @@ The one deliberate exception is the **wordmark** ([index.html](index.html) heade
    - Every card ends with a "See how it works" button, linking to the matching section of `talent.html` or `employers.html` by id (for example `talent.html#upload-your-cv`)
    - Centred heading, subtitle and **For Talent** / **For Employers** toggle, directly above the cards. Keep the toggle on this centre line: split to the far right, it was hard to find on wide screens
    - Three-column card grid (stacks to 1 column on mobile), a numbered step each with banner image, step number badge + icon, heading, description, and a "FOR ..." audience tag:
-     1. Add your CV (`banners/3.jpg`) — FOR EMPLOYEES
+     1. Add your CV (`banners/3.jpg`) — FOR TALENT
      2. Find talent (`banners/4.jpg`) — FOR EMPLOYERS
      3. Connect & hire (`banners/5.jpg`) — FOR EVERYONE
 
