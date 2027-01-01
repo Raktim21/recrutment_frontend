@@ -367,6 +367,96 @@
   box-shadow: 0 4px 18px -4px rgba(0, 191, 255, 0.6);
 }
 
+@media (min-width: 640px) {
+  .seg-glow .seg-tab {
+    padding: 0.625rem 1.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Video popup for [data-video] buttons. One shared element on <body>, placed by
+   script.js (initVideoPopups), because the cards clip their overflow. Sits
+   over the sticky header (z-50) so short screens still get a large video. */
+.video-pop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 55;
+  width: min(640px, calc(100vw - 32px)); /* refined in script.js to fit the space */
+  overflow: hidden;
+  border: 1px solid rgba(0, 191, 255, 0.45);
+  border-radius: 14px;
+  background: #0d1a38;
+  box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.9), 0 0 32px -10px rgba(0, 191, 255, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 var(--pop-shift, 14px);
+  scale: 0.94;
+  transform-origin: var(--pop-origin, 50% 100%);
+  will-change: opacity, translate, scale;
+  /* Closing: a quick, quiet fade */
+  transition: opacity 0.22s ease, translate 0.22s ease, scale 0.22s ease, visibility 0.22s;
+}
+
+.video-pop.is-open {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  scale: 1;
+  /* Opening: grows out of the button and settles gently */
+  transition: opacity 0.3s ease-out, translate 0.45s var(--reveal-ease), scale 0.45s var(--reveal-ease), visibility 0s;
+}
+
+.video-pop-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(90% 90% at 50% 40%, #1c4a94 0%, #0d1a38 75%);
+}
+
+.video-pop-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.video-pop-media video.is-ready {
+  opacity: 1;
+}
+
+.video-pop-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #c7d8f0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.video-pop-empty svg {
+  width: 76px;
+  height: 76px;
+  padding: 23px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #0d2450;
+}
+
+.video-pop-title {
+  padding: 12px 18px;
+  border-top: 1px solid #273857;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 /* FAQ accordion — one lifted card, rows split by inset hairlines */
 [data-faq] {
   border: 1px solid rgba(59, 156, 246, 0.18);
@@ -851,6 +941,9 @@ body > header.is-scrolled {
   }
 
   .share-btn,
+  .video-pop,
+  .video-pop.is-open,
+  .video-pop-media video,
   .seg-thumb,
   .seg-panel,
   .seg-tab,

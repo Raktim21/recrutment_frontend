@@ -238,6 +238,193 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-switch]').forEach(initSwitch);
 
+  // Video popup on hover or keyboard focus for [data-video] buttons. An empty
+  // data-video shows the placeholder; a path plays that file, muted and looped.
+  // Touch has no hover, so a tap simply follows the button's link.
+  const initVideoPopups = (buttons) => {
+    if (!buttons.length) return;
+
+    const pop = document.createElement('div');
+    pop.className = 'video-pop';
+    pop.id = 'videoPop';
+    pop.setAttribute('role', 'tooltip');
+    pop.innerHTML = `
+      <div class="video-pop-media">
+        <div class="video-pop-empty">
+          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>
+          <span>Video coming soon</span>
+        </div>
+      </div>
+      <p class="video-pop-title"></p>`;
+    document.body.append(pop);
+
+    const media = pop.querySelector('.video-pop-media');
+    const empty = pop.querySelector('.video-pop-empty');
+    const title = pop.querySelector('.video-pop-title');
+    const header = document.querySelector('body > header');
+    const GAP = 10;
+    const MAX_WIDTH = 640;
+    const MIN_WIDTH = 280;
+    const FADE_OUT = 260; // just past the closing transition in styles.css
+    let current = null;
+    let last = null;
+    let timer;
+    let cleanup;
+
+    const clearVideo = () => {
+      const video = media.querySelector('video');
+      if (video) {
+        video.pause();
+        video.remove();
+      }
+      empty.style.display = '';
+    };
+
+    const loadVideo = (src) => {
+      clearVideo();
+      if (!src) return;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const video = document.createElement('video');
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.autoplay = !still;
+      video.controls = still;
+      // A missing or broken file falls back to the placeholder.
+      video.addEventListener('error', () => {
+        if (video.isConnected) clearVideo();
+      });
+      // Fades in once there is a frame to show, instead of popping in.
+      video.addEventListener('loadeddata', () => video.classList.add('is-ready'));
+      video.src = src;
+      empty.style.display = 'none';
+      media.append(video);
+    };
+
+    // Picks the spot that allows the largest video: above the button (centred
+    // over the card), else below, else beside it. Shrinks only if none fits at
+    // full size. May overlap the sticky header.
+    const place = () => {
+      const btn = current.getBoundingClientRect();
+      const card = (current.closest('.rounded-2xl') || current).getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const maxWidth = Math.min(MAX_WIDTH, vw - 32);
+      const caption = title.offsetHeight + 2;
+      const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+      const widthFor = (height) => Math.min(maxWidth, (height - caption) * (16 / 9));
+
+      const right = vw - btn.right - GAP - 16;
+      const left = btn.left - GAP - 16;
+      const spots = [
+        ['above', widthFor(btn.top - GAP * 2)],
+        ['below', widthFor(vh - btn.bottom - GAP * 2)],
+        ['right', Math.min(right, widthFor(vh - GAP * 2))],
+        ['left', Math.min(left, widthFor(vh - GAP * 2))],
+      ];
+      // Above is the default; another spot must be clearly bigger to win.
+      const [side, fit] = spots.reduce((best, spot) => (spot[1] > best[1] * 1.1 ? spot : best));
+      const width = Math.max(MIN_WIDTH, fit);
+      pop.style.width = `${width}px`;
+      const height = pop.offsetHeight;
+
+      const beside = side === 'left' || side === 'right';
+      // Beside the button it can cover the next card's button, so let the mouse
+      // through, unless the video has controls that need clicking.
+      pop.style.pointerEvents = beside && !media.querySelector('video[controls]') ? 'none' : '';
+      let x = clamp(card.left + (card.width - width) / 2, 16, vw - width - 16);
+      let y = side === 'above' ? btn.top - GAP - height : btn.bottom + GAP;
+      if (beside) {
+        x = side === 'right' ? btn.right + GAP : btn.left - GAP - width;
+        y = clamp(btn.top + (btn.height - height) / 2, GAP, vh - height - GAP);
+      }
+      pop.style.left = `${x}px`;
+      pop.style.top = `${y}px`;
+
+      // Scales from the button, so the popup appears to grow out of it.
+      const shift = { above: '14px', below: '-14px' }[side] || '0px';
+      pop.style.setProperty('--pop-shift', shift);
+      pop.style.setProperty(
+        '--pop-origin',
+        `${btn.left + btn.width / 2 - x}px ${btn.top + btn.height / 2 - y}px`,
+      );
+    };
+
+    const close = () => {
+      clearTimeout(timer);
+      if (!current) return;
+      current.removeAttribute('aria-describedby');
+      current = null;
+      pop.classList.remove('is-open');
+      // Keep the last frame on show until the fade has finished.
+      media.querySelector('video')?.pause();
+      clearTimeout(cleanup);
+      cleanup = setTimeout(clearVideo, FADE_OUT);
+    };
+
+    const open = (btn) => {
+      clearTimeout(timer);
+      if (current === btn) return;
+      // Coming from another button: let that popup finish fading out first.
+      if (last !== btn && Number(getComputedStyle(pop).opacity) > 0.02) {
+        close();
+        timer = setTimeout(() => open(btn), 40);
+        return;
+      }
+      clearTimeout(cleanup);
+      current = btn;
+      title.textContent = btn.dataset.videoTitle || '';
+      loadVideo(btn.dataset.video);
+      btn.setAttribute('aria-describedby', pop.id);
+      // Reposition while hidden, without animating from the previous spot.
+      const moved = last !== btn;
+      last = btn;
+      if (moved) pop.style.transition = 'none';
+      place();
+      pop.getBoundingClientRect();
+      if (moved) pop.style.transition = '';
+      pop.classList.add('is-open');
+    };
+
+    // Short delays: no flashing in passing, and time to move onto the popup.
+    const openSoon = (btn) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => open(btn), 120);
+    };
+    const closeSoon = () => {
+      clearTimeout(timer);
+      timer = setTimeout(close, 200);
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'touch') openSoon(btn);
+      });
+      btn.addEventListener('pointerleave', closeSoon);
+      btn.addEventListener('focus', () => {
+        if (btn.matches(':focus-visible')) open(btn);
+      });
+      btn.addEventListener('blur', closeSoon);
+    });
+    pop.addEventListener('pointerenter', () => clearTimeout(timer));
+    pop.addEventListener('pointerleave', closeSoon);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+    });
+
+    const follow = () => {
+      if (!current) return;
+      const btn = current.getBoundingClientRect();
+      if (btn.bottom < (header?.offsetHeight || 0) || btn.top > window.innerHeight) close();
+      else place();
+    };
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', follow);
+  };
+
+  initVideoPopups([...document.querySelectorAll('[data-video]')]);
+
   const initFaq = (root) => {
     const items = [...root.querySelectorAll('.faq-item')];
     if (!items.length) return;

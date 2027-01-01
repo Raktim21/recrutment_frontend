@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=12" />
   </head>
 
 
@@ -258,24 +258,24 @@
     <!-- How it works -->
     <section class="band" id="how-it-works" data-switch="employees">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-8 sm:mb-12">
-          <div>
-            <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold mb-3">How CVONLINE247 works</h2>
-            <p class="text-muted">Simple steps to connect talent with opportunity.</p>
-          </div>
-          <div class="seg self-start sm:self-auto" role="tablist" aria-label="How it works audience">
+        <!-- Heading + audience toggle -->
+        <div class="text-center mb-8 sm:mb-10">
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold mb-3">How CVONLINE247 works</h2>
+          <p class="text-muted mb-6 sm:mb-7">Simple steps to connect talent with opportunity.</p>
+          <div class="seg seg-glow" role="tablist" aria-label="How it works audience">
             <span class="seg-thumb" aria-hidden="true"></span>
-            <button type="button" role="tab" class="seg-tab" data-mode="employees" id="how-tab-employees" aria-controls="how-panel-employees" aria-selected="true" tabindex="0">For Employees</button>
+            <button type="button" role="tab" class="seg-tab" data-mode="employees" id="how-tab-employees" aria-controls="how-panel-employees" aria-selected="true" tabindex="0">For Talent</button>
             <button type="button" role="tab" class="seg-tab" data-mode="employers" id="how-tab-employers" aria-controls="how-panel-employers" aria-selected="false" tabindex="-1">For Employers</button>
           </div>
         </div>
 
+        <!-- Video popups: put a file path in a button's data-video (e.g. videos/add-your-cv.mp4); empty shows the placeholder -->
         <div class="seg-stack">
 
-          <!-- For Employees -->
+          <!-- For Talent -->
           <div class="seg-panel is-active" role="tabpanel" data-panel="employees" id="how-panel-employees" aria-labelledby="how-tab-employees">
             <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
-              <div class="rounded-2xl overflow-hidden border border-border bg-card">
+              <div class="rounded-2xl overflow-hidden border border-border bg-card flex flex-col">
                 <div class="relative aspect-[16/10] bg-card" data-carousel data-start="0">
                   <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100">
                     <img src="images/banners/1.jpg" alt="Employees collaborating" class="w-full h-full object-cover" />
@@ -293,7 +293,7 @@
                     <img src="images/banners/5.jpg" alt="Connecting and hiring" class="w-full h-full object-cover" />
                   </div>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex flex-col flex-1">
                   <div class="flex items-center gap-3 mb-4">
                     <span class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold">1</span>
                     <span class="w-9 h-9 rounded-lg bg-accent/20 text-accent flex items-center justify-center">
@@ -301,11 +301,15 @@
                     </span>
                   </div>
                   <h3 class="font-heading text-xl font-semibold mb-2">Add your CV</h3>
-                  <p class="text-muted">Create your profile and upload your CV in minutes.</p>
+                  <p class="text-muted mb-6">Create your profile and upload your CV in minutes.</p>
+                  <a href="talent.html#upload-your-cv" aria-label="See how it works: Add your CV" data-video="" data-video-title="Add your CV" class="mt-auto self-start inline-flex items-center gap-2 px-5 md:max-lg:px-3 py-2.5 whitespace-nowrap rounded-lg border border-border font-semibold text-sm hover:bg-white/5 transition">
+                    See how it works
+                    <svg class="w-4 h-4 md:max-lg:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
                 </div>
               </div>
 
-              <div class="rounded-2xl overflow-hidden border border-border bg-card">
+              <div class="rounded-2xl overflow-hidden border border-border bg-card flex flex-col">
                 <div class="relative aspect-[16/10] bg-card" data-carousel data-start="2">
                   <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100">
                     <img src="images/banners/1.jpg" alt="Employees collaborating" class="w-full h-full object-cover" />
@@ -323,7 +327,7 @@
                     <img src="images/banners/5.jpg" alt="Connecting and hiring" class="w-full h-full object-cover" />
                   </div>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex flex-col flex-1">
                   <div class="flex items-center gap-3 mb-4">
                     <span class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold">2</span>
                     <span class="w-9 h-9 rounded-lg bg-accent/20 text-accent flex items-center justify-center">
@@ -331,11 +335,15 @@
                     </span>
                   </div>
                   <h3 class="font-heading text-xl font-semibold mb-2">Get discovered</h3>
-                  <p class="text-muted">Employers search live CVs around the clock, so yours keeps working while you don't.</p>
+                  <p class="text-muted mb-6">Employers search live CVs around the clock, so yours keeps working while you don't.</p>
+                  <a href="talent.html#get-found" aria-label="See how it works: Get discovered" data-video="" data-video-title="Get discovered" class="mt-auto self-start inline-flex items-center gap-2 px-5 md:max-lg:px-3 py-2.5 whitespace-nowrap rounded-lg border border-border font-semibold text-sm hover:bg-white/5 transition">
+                    See how it works
+                    <svg class="w-4 h-4 md:max-lg:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
                 </div>
               </div>
 
-              <div class="rounded-2xl overflow-hidden border border-border bg-card">
+              <div class="rounded-2xl overflow-hidden border border-border bg-card flex flex-col">
                 <div class="relative aspect-[16/10] bg-card" data-carousel data-start="4">
                   <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100">
                     <img src="images/banners/1.jpg" alt="Employees collaborating" class="w-full h-full object-cover" />
@@ -353,7 +361,7 @@
                     <img src="images/banners/5.jpg" alt="Connecting and hiring" class="w-full h-full object-cover" />
                   </div>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex flex-col flex-1">
                   <div class="flex items-center gap-3 mb-4">
                     <span class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold">3</span>
                     <span class="w-9 h-9 rounded-lg bg-accent/20 text-accent flex items-center justify-center">
@@ -361,7 +369,11 @@
                     </span>
                   </div>
                   <h3 class="font-heading text-xl font-semibold mb-2">Get hired</h3>
-                  <p class="text-muted">Talk to employers directly and take the offer that fits.</p>
+                  <p class="text-muted mb-6">Talk to employers directly and take the offer that fits.</p>
+                  <a href="talent.html#connect-with-employers" aria-label="See how it works: Get hired" data-video="" data-video-title="Get hired" class="mt-auto self-start inline-flex items-center gap-2 px-5 md:max-lg:px-3 py-2.5 whitespace-nowrap rounded-lg border border-border font-semibold text-sm hover:bg-white/5 transition">
+                    See how it works
+                    <svg class="w-4 h-4 md:max-lg:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
                 </div>
               </div>
             </div>
@@ -370,7 +382,7 @@
           <!-- For Employers -->
           <div class="seg-panel" role="tabpanel" data-panel="employers" id="how-panel-employers" aria-labelledby="how-tab-employers">
             <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
-              <div class="rounded-2xl overflow-hidden border border-border bg-card">
+              <div class="rounded-2xl overflow-hidden border border-border bg-card flex flex-col">
                 <div class="relative aspect-[16/10] bg-card" data-carousel data-start="1">
                   <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100">
                     <img src="images/banners/1.jpg" alt="Employees collaborating" class="w-full h-full object-cover" />
@@ -388,7 +400,7 @@
                     <img src="images/banners/5.jpg" alt="Connecting and hiring" class="w-full h-full object-cover" />
                   </div>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex flex-col flex-1">
                   <div class="flex items-center gap-3 mb-4">
                     <span class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold">1</span>
                     <span class="w-9 h-9 rounded-lg bg-accent/20 text-accent flex items-center justify-center">
@@ -396,11 +408,15 @@
                     </span>
                   </div>
                   <h3 class="font-heading text-xl font-semibold mb-2">Tell us who you need</h3>
-                  <p class="text-muted">Set the role, skills and location you're hiring for.</p>
+                  <p class="text-muted mb-6">Set the role, skills and location you're hiring for.</p>
+                  <a href="employers.html#filter-talent" aria-label="See how it works: Tell us who you need" data-video="" data-video-title="Tell us who you need" class="mt-auto self-start inline-flex items-center gap-2 px-5 md:max-lg:px-3 py-2.5 whitespace-nowrap rounded-lg border border-border font-semibold text-sm hover:bg-white/5 transition">
+                    See how it works
+                    <svg class="w-4 h-4 md:max-lg:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
                 </div>
               </div>
 
-              <div class="rounded-2xl overflow-hidden border border-border bg-card">
+              <div class="rounded-2xl overflow-hidden border border-border bg-card flex flex-col">
                 <div class="relative aspect-[16/10] bg-card" data-carousel data-start="3">
                   <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100">
                     <img src="images/banners/1.jpg" alt="Employees collaborating" class="w-full h-full object-cover" />
@@ -418,7 +434,7 @@
                     <img src="images/banners/5.jpg" alt="Connecting and hiring" class="w-full h-full object-cover" />
                   </div>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex flex-col flex-1">
                   <div class="flex items-center gap-3 mb-4">
                     <span class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold">2</span>
                     <span class="w-9 h-9 rounded-lg bg-accent/20 text-accent flex items-center justify-center">
@@ -426,11 +442,15 @@
                     </span>
                   </div>
                   <h3 class="font-heading text-xl font-semibold mb-2">Search live CVs</h3>
-                  <p class="text-muted">Filter millions of CVs and shortlist the right people in minutes.</p>
+                  <p class="text-muted mb-6">Filter millions of CVs and shortlist the right people in minutes.</p>
+                  <a href="employers.html#search-talent" aria-label="See how it works: Search live CVs" data-video="" data-video-title="Search live CVs" class="mt-auto self-start inline-flex items-center gap-2 px-5 md:max-lg:px-3 py-2.5 whitespace-nowrap rounded-lg border border-border font-semibold text-sm hover:bg-white/5 transition">
+                    See how it works
+                    <svg class="w-4 h-4 md:max-lg:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
                 </div>
               </div>
 
-              <div class="rounded-2xl overflow-hidden border border-border bg-card">
+              <div class="rounded-2xl overflow-hidden border border-border bg-card flex flex-col">
                 <div class="relative aspect-[16/10] bg-card" data-carousel data-start="0">
                   <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100">
                     <img src="images/banners/1.jpg" alt="Employees collaborating" class="w-full h-full object-cover" />
@@ -448,7 +468,7 @@
                     <img src="images/banners/5.jpg" alt="Connecting and hiring" class="w-full h-full object-cover" />
                   </div>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex flex-col flex-1">
                   <div class="flex items-center gap-3 mb-4">
                     <span class="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold">3</span>
                     <span class="w-9 h-9 rounded-lg bg-accent/20 text-accent flex items-center justify-center">
@@ -456,7 +476,11 @@
                     </span>
                   </div>
                   <h3 class="font-heading text-xl font-semibold mb-2">Connect &amp; hire</h3>
-                  <p class="text-muted">Reach talent directly instead of waiting on applications.</p>
+                  <p class="text-muted mb-6">Reach talent directly instead of waiting on applications.</p>
+                  <a href="employers.html#contact-talent" aria-label="See how it works: Connect &amp; hire" data-video="" data-video-title="Connect &amp; hire" class="mt-auto self-start inline-flex items-center gap-2 px-5 md:max-lg:px-3 py-2.5 whitespace-nowrap rounded-lg border border-border font-semibold text-sm hover:bg-white/5 transition">
+                    See how it works
+                    <svg class="w-4 h-4 md:max-lg:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </a>
                 </div>
               </div>
             </div>
@@ -500,7 +524,7 @@
               <div class="w-10 h-10 rounded-lg bg-accent/20 text-accent flex items-center justify-center mb-4">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
               </div>
-              <p class="font-heading text-xs font-semibold tracking-widest text-accent-glow mb-2">FOR EMPLOYEES</p>
+              <p class="font-heading text-xs font-semibold tracking-widest text-accent-glow mb-2">FOR TALENT</p>
               <h3 class="font-heading text-2xl font-semibold mb-3">Let the world know what you can do</h3>
               <p class="text-muted mb-6">Publish your CV once and stay visible to employers around the clock — so your next opportunity can find you.</p>
               <button class="px-5 py-2.5 rounded-lg border border-border font-semibold text-sm hover:bg-white/5 transition">Add your CV</button>
@@ -561,10 +585,10 @@
 
         <div class="grid md:grid-cols-2 gap-4 sm:gap-6">
           <article class="cmp-card">
-            <p class="cmp-eyebrow font-heading">For employees</p>
+            <p class="cmp-eyebrow font-heading">For talent</p>
             <h3 class="font-heading text-xl sm:text-2xl font-semibold">Get found, not overlooked</h3>
             <table class="cmp-table">
-              <caption class="sr-only">How CVONLINE247 compares for employees</caption>
+              <caption class="sr-only">How CVONLINE247 compares for talent</caption>
               <thead>
                 <tr>
                   <th scope="col"><span class="sr-only">Feature</span></th>
@@ -658,7 +682,7 @@
           <p class="text-muted mb-7 sm:mb-8 max-w-md mx-auto">Everything about getting your CV seen — or finding the person behind it.</p>
           <div class="seg seg-glow" role="tablist" aria-label="FAQ audience">
             <span class="seg-thumb" aria-hidden="true"></span>
-            <button type="button" role="tab" class="seg-tab" data-mode="employees" id="faq-tab-employees" aria-controls="faq-panel-employees" aria-selected="false" tabindex="-1">For Employees</button>
+            <button type="button" role="tab" class="seg-tab" data-mode="employees" id="faq-tab-employees" aria-controls="faq-panel-employees" aria-selected="false" tabindex="-1">For Talent</button>
             <button type="button" role="tab" class="seg-tab" data-mode="employers" id="faq-tab-employers" aria-controls="faq-panel-employers" aria-selected="true" tabindex="0">For Employers</button>
           </div>
         </div>
@@ -666,7 +690,7 @@
           <!-- Question sets -->
           <div class="seg-stack">
 
-            <!-- For Employees -->
+            <!-- For Talent -->
             <div class="seg-panel" role="tabpanel" data-panel="employees" id="faq-panel-employees" aria-labelledby="faq-tab-employees">
               <div data-faq>
                 <div class="faq-item">
@@ -915,7 +939,7 @@
       </div>
     </footer>
 
-    <script src="script.js?v=9"></script>
+    <script src="script.js?v=15"></script>
   </body>
   
 </html>
